@@ -42,17 +42,17 @@ export function HomeView({
         {/* Show B&W portrait prominently in mobile mode */}
         {isMobile && (
           <div className="flex items-center gap-4 pb-2">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#141414] border border-[#262626] shrink-0">
+            <div className="w-20 rounded-2xl overflow-hidden bg-[#141414] border border-[#262626] shrink-0">
               {!portraitError ? (
                 <img
                   src={ASSETS.portrait}
-                  alt="Junhee Lee black and white portrait"
+                  alt="Junhee Lee portrait"
                   referrerPolicy="no-referrer"
                   onError={() => setPortraitError(true)}
-                  className="w-full h-full object-cover object-[50%_28%] portrait-bw"
+                  className="w-full h-auto block portrait-bw"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center font-display font-bold text-xl text-zinc-400">
+                <div className="w-full aspect-[2/3] flex items-center justify-center font-display font-bold text-xl text-zinc-400">
                   JL
                 </div>
               )}

@@ -273,15 +273,14 @@ export const CvDocument = forwardRef<HTMLDivElement, CvDocumentProps>(
               }}
             >
               <img
-                src={ASSETS.portrait}
+                src={ASSETS.cvPortrait}
                 alt="Junhee Lee"
                 crossOrigin="anonymous"
                 style={{
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  objectPosition: '50% 28%',
-                  filter: 'grayscale(100%) contrast(1.06)',
+                  objectPosition: '50% 50%',
                 }}
               />
             </div>

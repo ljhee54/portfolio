@@ -73,7 +73,7 @@ export function MobileHeader({
             src={ASSETS.portrait}
             alt="Junhee Lee"
             referrerPolicy="no-referrer"
-            className="w-8 h-8 rounded-lg object-cover object-[50%_28%] portrait-bw border border-[#2A2A2A] shrink-0"
+            className="w-8 h-auto max-h-11 rounded-lg object-contain portrait-bw border border-[#2A2A2A] shrink-0"
           />
           <span className="font-display font-semibold text-sm text-[#F4F4F5] whitespace-nowrap truncate">
             {CONTACT_INFO.name}

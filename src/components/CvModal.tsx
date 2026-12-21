@@ -115,9 +115,9 @@ export function CvModal({
           </div>
         </div>
 
-        {/* Body: EN shows original uploaded PDF; FR & KR show live A4 CV preview */}
+        {/* Body: FR shows original uploaded PDF; EN & KR show live A4 CV with new chest-length gray portrait */}
         <div className="flex-1 bg-[#1C1C1E] overflow-auto">
-          {modalLang === 'en' ? (
+          {modalLang === 'fr' ? (
             <iframe
               src={ASSETS.cvPdf}
               title={content.cvModalTitle}

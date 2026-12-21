@@ -36,7 +36,7 @@ export default function App() {
   const [previewMode, setPreviewMode] = useState<ViewMode>('desktop');
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const cvFrRef = useRef<HTMLDivElement>(null);
+  const cvEnRef = useRef<HTMLDivElement>(null);
   const cvKrRef = useRef<HTMLDivElement>(null);
 
   const handleDownloadCv = async (targetLang: Language = lang) => {
@@ -44,8 +44,8 @@ export default function App() {
     setIsDownloadingCv(true);
     try {
       const targetEl =
-        targetLang === 'fr'
-          ? cvFrRef.current
+        targetLang === 'en'
+          ? cvEnRef.current
           : targetLang === 'kr'
             ? cvKrRef.current
             : null;
@@ -257,7 +257,7 @@ export default function App() {
         isGenerating={isDownloadingCv}
       />
 
-      {/* Off-screen A4 CV targets for crisp FR / KR PDF generation */}
+      {/* Off-screen A4 CV targets for crisp EN / KR PDF generation */}
       <div
         aria-hidden="true"
         style={{
@@ -269,7 +269,7 @@ export default function App() {
           zIndex: -1,
         }}
       >
-        <CvDocument ref={cvFrRef} lang="fr" />
+        <CvDocument ref={cvEnRef} lang="en" />
         <CvDocument ref={cvKrRef} lang="kr" />
       </div>
     </div>

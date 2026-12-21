@@ -5,6 +5,7 @@ export type ProjectCategory = 'all' | 'verification' | 'design' | 'energy';
 
 export const ASSETS = {
   portrait: '/assets/aistudio/image_62f89809.jpeg',
+  cvPortrait: '/src/assets/images/junhee_portrait_chest_gray_1797886808130.jpg',
   cvPdf: '/assets/aistudio/CV_anglais_0c8cc81a.pdf',
   logos: {
     samsung: '/assets/aistudio/samsung-logo-removebg-preview_7f22a712.png',
@@ -580,7 +581,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       mobile: 'Mobile',
     },
     hero: {
-      greeting: 'Bonjour ! Je suis Junhee Lee.',
+      greeting: "Bonjour ! Je m'appelle Junhee LEE.",
       roleLine: 'Ingénieur Vérification · Systèmes d’Énergie Électrique',
       bio: 'Ingénieur Vérification avec 6 ans d’expérience chez Samsung Electronics. Spécialiste de la vérification matérielle numérique, actuellement en transition vers le secteur de l’énergie pour me spécialiser en électronique de puissance et systèmes énergétiques futurs.',
       location: 'Toulouse, France',
@@ -597,7 +598,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     about: {
       title: 'Faire connaissance',
       paragraphs: [
-        'Je suis Junhee Lee, ingénieur vérification avec 6 ans d’expérience chez Samsung Electronics, spécialisé dans la conception et la vérification matérielle numérique (Verilog / SystemVerilog HDL) pour les SoC, Mobile CIS, Auto CIS et blocs IP.',
+        "Je m'appelle Junhee LEE, ingénieur vérification avec 6 ans d’expérience chez Samsung Electronics, spécialisé dans la conception et la vérification matérielle numérique (Verilog / SystemVerilog HDL) pour les SoC, Mobile CIS, Auto CIS et blocs IP.",
         'Doté d’un solide esprit d’analyse, d’une maîtrise de l’architecture de bancs de test UVM et de la programmation embarquée bas niveau en C/C++, j’effectue aujourd’hui une transition vers le secteur de l’énergie à Toulouse afin de me spécialiser en électronique de puissance, automatique et systèmes électriques futurs.',
       ],
       educationTitle: 'Formation',

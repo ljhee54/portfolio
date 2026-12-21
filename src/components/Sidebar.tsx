@@ -60,19 +60,19 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="group relative w-full aspect-square rounded-2xl overflow-hidden bg-[#141414] border border-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4BE8A1]"
+            className="group relative w-full rounded-2xl overflow-hidden bg-[#141414] border border-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4BE8A1]"
             aria-label={CONTACT_INFO.name}
           >
             {!imgError ? (
               <img
                 src={ASSETS.portrait}
-                alt="Junhee Lee black and white portrait"
+                alt="Junhee Lee portrait"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
-                className="w-full h-full object-cover object-[50%_28%] portrait-bw group-hover:scale-[1.03] transition-transform duration-300"
+                className="w-full h-auto block portrait-bw group-hover:scale-[1.02] transition-transform duration-300"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#181818] text-zinc-400 font-display text-3xl font-bold">
+              <div className="w-full aspect-[2/3] flex items-center justify-center bg-[#181818] text-zinc-400 font-display text-3xl font-bold">
                 JL
               </div>
             )}
