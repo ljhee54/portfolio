@@ -119,7 +119,7 @@ export function CvModal({
         <div className="flex-1 bg-[#1C1C1E] overflow-auto">
           {modalLang === 'fr' ? (
             <iframe
-              src={ASSETS.cvPdf}
+              src={ASSETS.cvPdfFr}
               title={content.cvModalTitle}
               className="w-full h-full border-0 min-h-[600px]"
             />

@@ -10,7 +10,7 @@ const CV_FILENAMES: Record<Language, string> = {
 
 function triggerOriginalUploadedPdfDownload(filename: string): void {
   const link = document.createElement('a');
-  link.href = ASSETS.cvPdf;
+  link.href = ASSETS.cvPdfFr;
   link.download = filename;
   document.body.appendChild(link);
   link.click();

@@ -7,6 +7,7 @@ export const ASSETS = {
   portrait: '/assets/aistudio/image_62f89809.jpeg',
   cvPortrait: '/src/assets/images/junhee_portrait_chest_gray_1797886808130.jpg',
   cvPdf: '/assets/aistudio/CV_anglais_0c8cc81a.pdf',
+  cvPdfFr: '/assets/aistudio/CV_francais_38f5477d.pdf',
   logos: {
     samsung: '/assets/aistudio/samsung-logo-removebg-preview_7f22a712.png',
     enseeiht: '/assets/aistudio/enseeiht_180x270_609325fc.png',
