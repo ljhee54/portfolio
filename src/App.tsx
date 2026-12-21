@@ -36,19 +36,13 @@ export default function App() {
   const [previewMode, setPreviewMode] = useState<ViewMode>('desktop');
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const cvEnRef = useRef<HTMLDivElement>(null);
   const cvKrRef = useRef<HTMLDivElement>(null);
 
   const handleDownloadCv = async (targetLang: Language = lang) => {
     if (isDownloadingCv) return;
     setIsDownloadingCv(true);
     try {
-      const targetEl =
-        targetLang === 'en'
-          ? cvEnRef.current
-          : targetLang === 'kr'
-            ? cvKrRef.current
-            : null;
+      const targetEl = targetLang === 'kr' ? cvKrRef.current : null;
       await exportCvPdf(targetLang, targetEl);
     } catch (err) {
       console.error('Failed to export CV PDF:', err);
@@ -257,7 +251,7 @@ export default function App() {
         isGenerating={isDownloadingCv}
       />
 
-      {/* Off-screen A4 CV targets for crisp EN / KR PDF generation */}
+      {/* Off-screen A4 CV target for crisp KR PDF generation */}
       <div
         aria-hidden="true"
         style={{
@@ -269,7 +263,6 @@ export default function App() {
           zIndex: -1,
         }}
       >
-        <CvDocument ref={cvEnRef} lang="en" />
         <CvDocument ref={cvKrRef} lang="kr" />
       </div>
     </div>

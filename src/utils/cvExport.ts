@@ -8,9 +8,9 @@ const CV_FILENAMES: Record<Language, string> = {
   kr: 'Junhee_Lee_CV_KR.pdf',
 };
 
-function triggerOriginalUploadedPdfDownload(filename: string): void {
+function triggerPdfDownload(url: string, filename: string): void {
   const link = document.createElement('a');
-  link.href = ASSETS.cvPdfFr;
+  link.href = url;
   link.download = filename;
   document.body.appendChild(link);
   link.click();
@@ -19,15 +19,21 @@ function triggerOriginalUploadedPdfDownload(filename: string): void {
 
 /**
  * Generates and downloads a real single-page A4 PDF for the given language:
- * - FR downloads the exact original uploaded PDF file as requested.
- * - EN and KR export the live CvDocument (with the zoomed-out gray-background headshot).
+ * - EN downloads the uploaded English PDF (CV_anglais_0c8cc81a.pdf).
+ * - FR downloads the uploaded French PDF (CV_francais_38f5477d.pdf).
+ * - KR exports the live Korean CvDocument (with the zoomed-out gray-background headshot).
  */
 export async function exportCvPdf(
   lang: Language,
   element: HTMLElement | null
 ): Promise<void> {
+  if (lang === 'en') {
+    triggerPdfDownload(ASSETS.cvPdf, CV_FILENAMES.en);
+    return;
+  }
+
   if (lang === 'fr') {
-    triggerOriginalUploadedPdfDownload(CV_FILENAMES.fr);
+    triggerPdfDownload(ASSETS.cvPdfFr, CV_FILENAMES.fr);
     return;
   }
 
@@ -60,5 +66,5 @@ export async function exportCvPdf(
   });
 
   pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
-  pdf.save(CV_FILENAMES[lang]);
+  pdf.save(CV_FILENAMES.kr);
 }

@@ -115,11 +115,11 @@ export function CvModal({
           </div>
         </div>
 
-        {/* Body: FR shows original uploaded PDF; EN & KR show live A4 CV with new chest-length gray portrait */}
+        {/* Body: EN & FR show uploaded original PDFs; KR shows live A4 Korean CV */}
         <div className="flex-1 bg-[#1C1C1E] overflow-auto">
-          {modalLang === 'fr' ? (
+          {modalLang === 'fr' || modalLang === 'en' ? (
             <iframe
-              src={ASSETS.cvPdfFr}
+              src={modalLang === 'fr' ? ASSETS.cvPdfFr : ASSETS.cvPdf}
               title={content.cvModalTitle}
               className="w-full h-full border-0 min-h-[600px]"
             />
