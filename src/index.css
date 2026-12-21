@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #0a0a0a;
+  --bg-sidebar: #0b0b0b;
+  --bg-surface: #141414;
+  --bg-surface-hover: #191919;
+  --bg-active-nav: #181818;
+  --border-hairline: #222222;
+  --border-strong: #323232;
+  --border-dotted: #2a2a2a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #7c7c85;
+  --accent-mint: #4be8a1;
+  --accent-mint-deep: #072c1d;
+  --accent-mint-border: #0e4a31;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'DM Sans', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature dotted divider lines matching reference layout */
+.dotted-line-x {
+  background-image: radial-gradient(circle, #303030 1px, transparent 1.25px);
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  height: 2px;
+}
+
+.dotted-line-y {
+  background-image: radial-gradient(circle, #303030 1px, transparent 1.25px);
+  background-size: 2px 7px;
+  background-repeat: repeat-y;
+  background-position: center top;
+  width: 2px;
+}
+
+/*
+ * Requirement #3: Hovering any non-active menu tab scales it 1.5x
+ * and switches text/icon color to the exact "Available for Work" mint accent.
+ */
+.nav-item-inactive {
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+}
+
+.nav-item-inactive:hover,
+.nav-item-inactive:focus-visible {
+  transform: scale(1.5);
+  color: var(--accent-mint);
+}
+
+.nav-item-inactive:hover svg,
+.nav-item-inactive:focus-visible svg {
+  color: var(--accent-mint);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .nav-item-inactive {
+    transition: color 150ms ease;
+  }
+  .nav-item-inactive:hover,
+  .nav-item-inactive:focus-visible {
+    transform: none;
+  }
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Cohesive monochrome logo treatment for dark surfaces */
+.logo-mono {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+.group:hover .logo-mono {
+  opacity: 1;
+}
+
+/* Portrait monochrome enhancement */
+.portrait-bw {
+  filter: grayscale(100%) contrast(1.08) brightness(0.98);
+}
+
+/* Balanced display headings */
+.text-balance {
+  text-wrap: balance;
+}
